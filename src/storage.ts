@@ -9,7 +9,13 @@ export type ChatMessage = Message & {
   /** imagem criada pela IA */
   image?: string;
 };
-export type Conversation = { id: string; title: string; messages: ChatMessage[] };
+export type Conversation = {
+  id: string;
+  title: string;
+  messages: ChatMessage[];
+  /** 📌 fixada no topo da lista */
+  pinned?: boolean;
+};
 
 export type Tone = "equilibrada" | "divertida" | "seria" | "girias";
 
@@ -65,7 +71,11 @@ export function dislikeLabel(d: string): string {
 }
 
 function slimConversations(convs: Conversation[], keepMedia: boolean): Conversation[] {
-  return convs.slice(0, 60).map((c) => ({
+  // Guarda até 60 conversas, mas nunca descarta as fixadas.
+  const pinned = convs.filter((c) => c.pinned);
+  const others = convs.filter((c) => !c.pinned).slice(0, Math.max(0, 60 - pinned.length));
+  const keep = new Set([...pinned, ...others].map((c) => c.id));
+  return convs.filter((c) => keep.has(c.id)).map((c) => ({
     ...c,
     messages: c.messages.map((m) => {
       const out: ChatMessage = { ...m };
