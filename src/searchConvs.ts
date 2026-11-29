@@ -36,3 +36,8 @@ export function searchConversations(convs: Conversation[], query: string): ConvH
   }
   return hits;
 }
+
+/** Coloca as conversas 📌 fixadas primeiro, mantendo a ordem de uso dentro de cada grupo. */
+export function pinnedFirst<T extends { conv: Conversation }>(hits: T[]): T[] {
+  return [...hits.filter((h) => h.conv.pinned), ...hits.filter((h) => !h.conv.pinned)];
+}

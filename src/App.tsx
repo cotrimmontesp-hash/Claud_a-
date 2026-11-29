@@ -32,7 +32,7 @@ import {
   scheduleReminder,
 } from "./reminders";
 import { API_URL } from "./api";
-import { searchConversations } from "./searchConvs";
+import { pinnedFirst, searchConversations } from "./searchConvs";
 import { extractHashtags } from "./hashtags";
 import { estimateNarrationSeconds, formatDuration, scriptForNarration, textForSpeech } from "./narration";
 import {
@@ -342,7 +342,9 @@ function ChatScreen() {
       if (full && convsRef.current.some((c) => c.id === conv.id)) {
         const reply: ChatMessage = { role: "assistant", content: full };
         if (image) reply.image = image;
-        const done: Conversation = { ...conv, messages: [...conv.messages, reply] };
+        // Usa a versão mais nova (ex.: se foi 📌 fixada enquanto a Nexa respondia).
+        const latest = convsRef.current.find((c) => c.id === conv.id) ?? conv;
+        const done: Conversation = { ...latest, messages: [...conv.messages, reply] };
         list = [done, ...convsRef.current.filter((c) => c.id !== done.id)];
         persist(list);
         if (!wantsImage) learnFrom(text, full);
@@ -368,6 +370,13 @@ function ChatScreen() {
     const next = convsRef.current.filter((c) => c.id !== id);
     persist(next);
     if (currentId === id) setCurrentId(next[0]?.id ?? null);
+  }
+
+  function togglePin(id: string) {
+    const c = convsRef.current.find((x) => x.id === id);
+    if (!c) return;
+    persist(convsRef.current.map((x) => (x.id === id ? { ...x, pinned: !x.pinned } : x)));
+    showNotice(c.pinned ? "Conversa desafixada." : "📌 Conversa fixada no topo da lista.");
   }
 
   async function exportChat() {
@@ -421,7 +430,7 @@ function ChatScreen() {
   const showWelcome = !messages.length && !busy;
   const cmdMatches = imageMode ? [] : matchCommands(input);
 
-  const convHits = searchConversations(convs, convQuery);
+  const convHits = pinnedFirst(searchConversations(convs, convQuery));
 
   const sidebar = (
     <View style={[s.side, wide ? s.sideWide : s.sideFloat]}>
@@ -460,6 +469,7 @@ function ChatScreen() {
           >
             <View style={{ flex: 1 }}>
               <Text numberOfLines={1} style={[s.convText, { flex: 0 }, c.id === currentId && { color: colors.text }]}>
+                {c.pinned ? "📌 " : ""}
                 {c.title || "Nova conversa"}
               </Text>
               {!!snippet && (
@@ -468,6 +478,13 @@ function ChatScreen() {
                 </Text>
               )}
             </View>
+            <Pressable
+              hitSlop={8}
+              onPress={() => togglePin(c.id)}
+              accessibilityLabel={c.pinned ? "Desafixar conversa" : "Fixar conversa no topo"}
+            >
+              <Text style={[s.convDel, !c.pinned && { opacity: 0.45 }]}>📌</Text>
+            </Pressable>
             <Pressable hitSlop={10} onPress={() => deleteConv(c.id)}>
               <Text style={s.convDel}>✕</Text>
             </Pressable>
