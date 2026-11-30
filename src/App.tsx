@@ -86,6 +86,9 @@ function ChatScreen() {
   const [error, setError] = useState<string | null>(null);
   const [sideOpen, setSideOpen] = useState(false);
   const [convQuery, setConvQuery] = useState("");
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [renameText, setRenameText] = useState("");
+  const renamingRef = useRef<string | null>(null);
   const [listening, setListening] = useState(false);
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const [showSettings, setShowSettings] = useState(false);
@@ -379,6 +382,26 @@ function ChatScreen() {
     showNotice(c.pinned ? "Conversa desafixada." : "📌 Conversa fixada no topo da lista.");
   }
 
+  function startRename(id: string) {
+    const c = convsRef.current.find((x) => x.id === id);
+    if (!c) return;
+    renamingRef.current = id;
+    setRenamingId(id);
+    setRenameText(c.title || "");
+  }
+
+  function finishRename() {
+    const id = renamingRef.current;
+    renamingRef.current = null;
+    setRenamingId(null);
+    if (!id) return;
+    const title = renameText.replace(/\s+/g, " ").trim().slice(0, 60);
+    const c = convsRef.current.find((x) => x.id === id);
+    if (!c || !title || title === c.title) return;
+    persist(convsRef.current.map((x) => (x.id === id ? { ...x, title } : x)));
+    showNotice("✏️ Conversa renomeada.");
+  }
+
   async function exportChat() {
     if (!current || !current.messages.length) return;
     try {
@@ -468,16 +491,38 @@ function ChatScreen() {
             }}
           >
             <View style={{ flex: 1 }}>
-              <Text numberOfLines={1} style={[s.convText, { flex: 0 }, c.id === currentId && { color: colors.text }]}>
-                {c.pinned ? "📌 " : ""}
-                {c.title || "Nova conversa"}
-              </Text>
+              {renamingId === c.id ? (
+                <TextInput
+                  value={renameText}
+                  onChangeText={setRenameText}
+                  autoFocus
+                  maxLength={60}
+                  placeholder="Nome da conversa"
+                  placeholderTextColor={colors.muted}
+                  style={s.renameInput}
+                  returnKeyType="done"
+                  onSubmitEditing={finishRename}
+                  onBlur={finishRename}
+                />
+              ) : (
+                <Text numberOfLines={1} style={[s.convText, { flex: 0 }, c.id === currentId && { color: colors.text }]}>
+                  {c.pinned ? "📌 " : ""}
+                  {c.title || "Nova conversa"}
+                </Text>
+              )}
               {!!snippet && (
                 <Text numberOfLines={2} style={s.convSnippet}>
                   {snippet}
                 </Text>
               )}
             </View>
+            <Pressable
+              hitSlop={8}
+              onPress={() => (renamingId === c.id ? finishRename() : startRename(c.id))}
+              accessibilityLabel={renamingId === c.id ? "Salvar nome" : "Renomear conversa"}
+            >
+              <Text style={[s.convDel, renamingId !== c.id && { opacity: 0.45 }]}>{renamingId === c.id ? "✔️" : "✏️"}</Text>
+            </Pressable>
             <Pressable
               hitSlop={8}
               onPress={() => togglePin(c.id)}
@@ -928,6 +973,15 @@ const s = StyleSheet.create({
   },
   searchIcon: { fontSize: 13 },
   searchInput: { flex: 1, color: colors.text, fontSize: 14, paddingVertical: 8 },
+  renameInput: {
+    color: colors.text,
+    fontSize: 14,
+    paddingVertical: 4,
+    paddingHorizontal: 6,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 6,
+  },
   searchEmpty: { color: colors.muted, fontSize: 13, padding: 10 },
   sideFoot: { color: colors.muted, fontSize: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border },
 
