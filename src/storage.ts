@@ -131,3 +131,21 @@ export async function saveProfile(p: Profile): Promise<void> {
     await AsyncStorage.setItem(PROFILE_KEY, JSON.stringify(p));
   } catch {}
 }
+
+const DRAFT_KEY = "nexa_draft_v1";
+
+/** 📝 Rascunho: o texto que estava sendo digitado (volta quando o app reabre). */
+export async function loadDraft(): Promise<string> {
+  try {
+    return (await AsyncStorage.getItem(DRAFT_KEY)) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export async function saveDraft(text: string): Promise<void> {
+  try {
+    if (text.trim()) await AsyncStorage.setItem(DRAFT_KEY, text.slice(0, 20000));
+    else await AsyncStorage.removeItem(DRAFT_KEY);
+  } catch {}
+}

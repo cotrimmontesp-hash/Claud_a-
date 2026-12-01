@@ -42,9 +42,11 @@ import {
   Feedback,
   Profile,
   loadConversations,
+  loadDraft,
   loadMode,
   loadProfile,
   saveConversations,
+  saveDraft,
   saveMode,
   saveProfile,
 } from "./storage";
@@ -107,7 +109,19 @@ function ChatScreen() {
 
   useEffect(() => {
     (async () => {
-      const [c, m, p, r] = await Promise.all([loadConversations(), loadMode(), loadProfile(), loadReminders()]);
+      const [c, m, p, r, d] = await Promise.all([
+        loadConversations(),
+        loadMode(),
+        loadProfile(),
+        loadReminders(),
+        loadDraft(),
+      ]);
+      // 📝 Se ficou um texto pela metade, ele volta para a caixa de digitação.
+      if (d.trim()) {
+        setInput((atual) => atual || d);
+        showNotice("📝 Rascunho recuperado — seu texto pela metade voltou para a caixa.");
+      }
+      draftReady.current = true;
       remindersRef.current = r;
       setReminders(r);
       ensureWebReminders(r);
@@ -119,6 +133,14 @@ function ChatScreen() {
       profileRef.current = p;
     })();
   }, []);
+
+  // 📝 Salva o que está sendo digitado (um pouquinho depois de parar de digitar).
+  const draftReady = useRef(false);
+  useEffect(() => {
+    if (!draftReady.current) return;
+    const t = setTimeout(() => saveDraft(input), 600);
+    return () => clearTimeout(t);
+  }, [input]);
 
   const current = convs.find((c) => c.id === currentId);
   const busy = streaming !== null;
@@ -265,7 +287,10 @@ function ChatScreen() {
     const wantsImage = retry ? retry.image : imageMode;
     const typed = text;
     if (!wantsImage) text = expandCommand(text);
-    if (!retry) setInput("");
+    if (!retry) {
+      setInput("");
+      saveDraft("");
+    }
     setAttachment(null);
     setError(null);
     retryRef.current = null;
