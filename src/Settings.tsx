@@ -4,6 +4,13 @@ import { DEFAULT_PROFILE, Profile, Tone, dislikeLabel } from "./storage";
 import { Reminder, formatWhen } from "./reminders";
 import { colors } from "./theme";
 
+const SPEEDS: { value: number; label: string }[] = [
+  { value: 0.75, label: "🐢 0,75x" },
+  { value: 1, label: "▶️ 1x" },
+  { value: 1.25, label: "⏩ 1,25x" },
+  { value: 1.5, label: "⚡ 1,5x" },
+];
+
 const TONES: { key: Tone; label: string; desc: string }[] = [
   { key: "equilibrada", label: "😊 Equilibrada", desc: "Simpática e direta" },
   { key: "divertida", label: "😂 Divertida", desc: "Brincalhona e animada" },
@@ -140,6 +147,19 @@ export default function Settings({ profile, onChange, onClose, reminders, onRemo
                 onValueChange={(v) => set({ bigText: v })}
                 trackColor={{ true: colors.accent2, false: colors.panel2 }}
               />
+            </View>
+
+            <Text style={s.label}>🔊 Velocidade da voz (botão Ouvir)</Text>
+            <View style={s.speedRow}>
+              {SPEEDS.map((sp) => (
+                <Pressable
+                  key={sp.value}
+                  style={[s.speedChip, (profile.speechRate || 1) === sp.value && s.toneOn]}
+                  onPress={() => set({ speechRate: sp.value })}
+                >
+                  <Text style={s.toneLabel}>{sp.label}</Text>
+                </Pressable>
+              ))}
             </View>
 
             <Text style={s.label}>Instruções extras (opcional)</Text>
@@ -311,6 +331,16 @@ const s = StyleSheet.create({
     borderColor: colors.border,
     borderRadius: 14,
     padding: 12,
+  },
+  speedRow: { flexDirection: "row", gap: 8 },
+  speedChip: {
+    flex: 1,
+    alignItems: "center",
+    backgroundColor: colors.panel,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 14,
+    paddingVertical: 10,
   },
   toneOn: { borderColor: colors.accent, backgroundColor: colors.panel2 },
   toneLabel: { color: colors.text, fontWeight: "700", marginBottom: 3 },

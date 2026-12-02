@@ -29,6 +29,8 @@ export type Profile = {
   videoMode: boolean;
   /** letras maiores nas conversas */
   bigText: boolean;
+  /** velocidade da voz do 🔊 Ouvir (1 = normal) */
+  speechRate: number;
   memories: string[];
   dislikes: string[];
   likes: string[];
@@ -43,6 +45,7 @@ export const DEFAULT_PROFILE: Profile = {
   memoryOn: true,
   videoMode: false,
   bigText: false,
+  speechRate: 1,
   memories: [],
   dislikes: [],
   likes: [],
