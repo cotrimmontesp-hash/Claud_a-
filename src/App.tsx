@@ -648,6 +648,7 @@ function ChatScreen() {
                       image={m.image}
                       feedback={m.feedback}
                       big={profile.bigText}
+                      speechRate={profile.speechRate}
                       onFeedback={(fb, reason) => giveFeedback(i, fb, reason)}
                     />
                   )
@@ -822,11 +823,13 @@ function BotBubble({
   feedback,
   onFeedback,
   big,
+  speechRate,
 }: {
   text: string;
   image?: string;
   loading?: boolean;
   big?: boolean;
+  speechRate?: number;
   feedback?: Feedback;
   onFeedback?: (fb: Feedback | undefined, reason?: string) => void;
 }) {
@@ -887,6 +890,7 @@ function BotBubble({
                 const done = () => setSpeaking(false);
                 Speech.speak(textForSpeech(text), {
                   language: "pt-BR",
+                  rate: speechRate && speechRate > 0 ? speechRate : 1,
                   onDone: done,
                   onStopped: done,
                   onError: done,
