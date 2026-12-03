@@ -90,6 +90,24 @@ export const COMMANDS: QuickCommand[] = [
       "Conte do 5º para o 1º, com uma ou duas frases curtas de narração para cada posição, deixando o melhor para o final. " +
       "Comece com um gancho forte e termine perguntando ao público qual seria o top 1 dele. Se não tiver certeza de algum dado, avise.",
   },
+  {
+    name: "serie",
+    label: "📺 /serie",
+    hint: "série de vídeos em partes",
+    build: (t) =>
+      `Planeje uma série de 3 vídeos curtos de TikTok (Parte 1, Parte 2 e Parte 3) sobre: ${sobre(t, "curiosidades do futebol")}. ` +
+      "Para cada parte, dê o título da capa, o gancho de abertura, os pontos principais em poucas linhas e um final que deixe o público curioso para a próxima parte " +
+      "(ex.: \"Na Parte 2 eu conto…\"). Na última parte, termine pedindo para o público sugerir o tema da próxima série.",
+  },
+  {
+    name: "responder",
+    label: "💬 /responder",
+    hint: "responder comentário do público",
+    build: (t) =>
+      `Um seguidor deixou este comentário no meu vídeo de TikTok: "${sobre(t, "Faz um vídeo sobre isso!")}". ` +
+      "Escreva 3 opções de resposta curta, simpática e com personalidade (até 150 caracteres cada, pode ter um emoji) " +
+      "e 1 ideia de vídeo-resposta a esse comentário com o gancho de abertura. Se o comentário for ofensivo, responda com educação e bom humor.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
