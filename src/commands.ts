@@ -108,6 +108,24 @@ export const COMMANDS: QuickCommand[] = [
       "Escreva 3 opções de resposta curta, simpática e com personalidade (até 150 caracteres cada, pode ter um emoji) " +
       "e 1 ideia de vídeo-resposta a esse comentário com o gancho de abertura. Se o comentário for ofensivo, responda com educação e bom humor.",
   },
+  {
+    name: "comparar",
+    label: "⚖️ /comparar",
+    hint: "comparação X vs Y",
+    build: (t) =>
+      `Monte um vídeo de TikTok comparando: ${sobre(t, "Messi vs Cristiano Ronaldo")}. ` +
+      "Comece com um gancho que provoque o público a escolher um lado, compare em 5 rodadas curtas (ex.: gols, títulos, dribles, momentos marcantes, curiosidade), " +
+      "diga quem vence cada rodada em uma frase e termine pedindo para o público comentar quem ganha. Use só números e fatos que você tem certeza; se não tiver, avise.",
+  },
+  {
+    name: "mito",
+    label: "🧐 /mito",
+    hint: "mito ou verdade? para narrar",
+    build: (t) =>
+      `Crie um vídeo de TikTok no formato "Mito ou verdade?" sobre: ${sobre(t, "futebol")}, com 5 afirmações que muita gente acredita. ` +
+      "Para cada uma, escreva a afirmação, deixe uma pausa com \"Mito ou verdade?\" e depois a resposta com uma explicação curta de uma ou duas frases. " +
+      "Misture mitos e verdades, comece com um gancho forte e termine pedindo para o público comentar qual mais surpreendeu. Use só fatos que você tem certeza.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
