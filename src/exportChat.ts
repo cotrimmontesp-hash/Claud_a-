@@ -24,12 +24,19 @@ export function conversationToText(conv: Conversation, aiName: string, userLabel
  * Retorna "copiado" quando o texto foi só copiado.
  */
 export async function exportConversation(conv: Conversation, aiName: string, userLabel?: string): Promise<"compartilhado" | "copiado"> {
-  const text = conversationToText(conv, aiName, userLabel);
+  return shareText(conversationToText(conv, aiName, userLabel), conv.title || "Conversa");
+}
+
+/**
+ * Compartilha um texto qualquer (ex.: só uma resposta da Nexa) pelo menu do sistema.
+ * No navegador sem compartilhar, copia. Retorna "copiado" quando só copiou.
+ */
+export async function shareText(text: string, title = "Nexa"): Promise<"compartilhado" | "copiado"> {
   if (Platform.OS === "web") {
     const nav: any = typeof navigator !== "undefined" ? navigator : null;
     if (nav?.share) {
       try {
-        await nav.share({ title: conv.title || "Conversa", text });
+        await nav.share({ title, text });
         return "compartilhado";
       } catch {
         // usuário cancelou ou não suportado: cai para copiar
@@ -38,6 +45,6 @@ export async function exportConversation(conv: Conversation, aiName: string, use
     await Clipboard.setStringAsync(text);
     return "copiado";
   }
-  await Share.share({ message: text, title: conv.title || "Conversa" });
+  await Share.share({ message: text, title });
   return "compartilhado";
 }

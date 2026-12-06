@@ -53,7 +53,7 @@ import {
 import Markdown from "./Markdown";
 import { expandCommand, matchCommands } from "./commands";
 import Settings from "./Settings";
-import { exportConversation } from "./exportChat";
+import { exportConversation, shareText } from "./exportChat";
 import { colors } from "./theme";
 
 const icon = require("../assets/icon.png");
@@ -835,6 +835,7 @@ function BotBubble({
 }) {
   const [copied, setCopied] = useState(false);
   const [tagsCopied, setTagsCopied] = useState(false);
+  const [shared, setShared] = useState("");
   const tags = loading ? [] : extractHashtags(text);
   const [speaking, setSpeaking] = useState(false);
   const [scriptCopied, setScriptCopied] = useState(false);
@@ -865,6 +866,21 @@ function BotBubble({
               }}
             >
               <Text style={s.toolText}>{copied ? "✅ Copiado" : "📋 Copiar"}</Text>
+            </Pressable>
+            <Pressable
+              style={s.tool}
+              accessibilityLabel="Enviar esta resposta"
+              onPress={async () => {
+                try {
+                  const r = await shareText(text, "Resposta da Nexa");
+                  setShared(r === "copiado" ? "✅ Copiado" : "✅ Enviado");
+                } catch {
+                  setShared("⚠️ Não deu");
+                }
+                setTimeout(() => setShared(""), 1500);
+              }}
+            >
+              <Text style={s.toolText}>{shared || "📤 Enviar"}</Text>
             </Pressable>
             {tags.length > 0 && (
               <Pressable
