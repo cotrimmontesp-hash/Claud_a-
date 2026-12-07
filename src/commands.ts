@@ -126,6 +126,27 @@ export const COMMANDS: QuickCommand[] = [
       "Para cada uma, escreva a afirmação, deixe uma pausa com \"Mito ou verdade?\" e depois a resposta com uma explicação curta de uma ou duas frases. " +
       "Misture mitos e verdades, comece com um gancho forte e termine pedindo para o público comentar qual mais surpreendeu. Use só fatos que você tem certeza.",
   },
+  {
+    name: "melhorar",
+    label: "🛠️ /melhorar",
+    hint: "cole seu roteiro e a Nexa melhora",
+    build: (t) =>
+      t
+        ? `Melhore este roteiro de vídeo de TikTok que eu escrevi:\n\n"""\n${t}\n"""\n\n` +
+          "Deixe o gancho dos 2 primeiros segundos mais forte, corte o que estiver sobrando para caber em até 40 segundos narrando, " +
+          "use frases curtas e fáceis de falar e termine com uma chamada para o público comentar ou seguir. " +
+          "Mostre primeiro o roteiro melhorado, pronto para narrar, e depois liste em até 3 tópicos curtos o que você mudou e por quê. Não invente fatos novos."
+        : "Quero melhorar um roteiro de vídeo de TikTok. Me peça para colar o texto e diga em uma frase o que você vai fazer com ele (gancho mais forte, mais curto e fácil de narrar).",
+  },
+  {
+    name: "tela",
+    label: "🔤 /tela",
+    hint: "textos curtos para a tela do vídeo",
+    build: (t) =>
+      `Transforme isto em textos para aparecer na tela de um vídeo de TikTok: ${sobre(t, "uma curiosidade sobre futebol")}. ` +
+      "Divida em blocos de no máximo 6 palavras, um bloco por linha, na ordem em que aparecem no vídeo, sem numeração e sem hashtags. " +
+      "Pode usar no máximo um emoji por bloco. O primeiro bloco deve ser um gancho que faça a pessoa parar de rolar a tela.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
