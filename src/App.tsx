@@ -35,6 +35,7 @@ import { API_URL } from "./api";
 import { pinnedFirst, searchConversations } from "./searchConvs";
 import { extractHashtags } from "./hashtags";
 import { estimateNarrationSeconds, formatDuration, scriptForNarration, textForSpeech } from "./narration";
+import { FOLLOWUPS } from "./followups";
 import {
   ChatMessage,
   Conversation,
@@ -287,7 +288,7 @@ function ChatScreen() {
     const wantsImage = retry ? retry.image : imageMode;
     const typed = text;
     if (!wantsImage) text = expandCommand(text);
-    if (!retry) {
+    if (!retry && textArg === undefined) {
       setInput("");
       saveDraft("");
     }
@@ -650,6 +651,7 @@ function ChatScreen() {
                       big={profile.bigText}
                       speechRate={profile.speechRate}
                       onFeedback={(fb, reason) => giveFeedback(i, fb, reason)}
+                      onFollowup={i === messages.length - 1 && !busy && !m.image && !imageMode && !attachment ? (p) => send(p) : undefined}
                     />
                   )
                 )}
@@ -824,12 +826,14 @@ function BotBubble({
   onFeedback,
   big,
   speechRate,
+  onFollowup,
 }: {
   text: string;
   image?: string;
   loading?: boolean;
   big?: boolean;
   speechRate?: number;
+  onFollowup?: (prompt: string) => void;
   feedback?: Feedback;
   onFeedback?: (fb: Feedback | undefined, reason?: string) => void;
 }) {
@@ -956,6 +960,15 @@ function BotBubble({
                 </Pressable>
               </>
             )}
+          </View>
+        )}
+        {!loading && !!text && onFollowup && (
+          <View style={s.tools}>
+            {FOLLOWUPS.map((f) => (
+              <Pressable key={f.label} style={s.tool} accessibilityLabel={f.label} onPress={() => onFollowup(f.prompt)}>
+                <Text style={s.toolText}>{f.label}</Text>
+              </Pressable>
+            ))}
           </View>
         )}
         {asking && onFeedback && (
