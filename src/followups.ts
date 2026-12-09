@@ -18,4 +18,14 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Faça uma versão diferente da sua última resposta, com outras palavras e outras ideias, mantendo o mesmo tema e o mesmo formato. Responda só com a nova versão.",
   },
+  {
+    label: "🎬 Virar roteiro",
+    prompt:
+      "Transforme sua última resposta em um roteiro de TikTok de até 30 segundos: gancho forte nos 2 primeiros segundos, cenas curtas com o texto falado e o que aparece na tela, e final chamando para seguir o perfil. Se a resposta tiver várias ideias, use a melhor delas. Responda só com o roteiro.",
+  },
+  {
+    label: "✍️ Legenda pronta",
+    prompt:
+      "Com base na sua última resposta, escreva 1 legenda curta e chamativa para o post do TikTok (até 150 caracteres, com 1 emoji) e, na linha de baixo, de 5 a 8 hashtags em português separadas por espaço. Responda só com a legenda e as hashtags.",
+  },
 ];
