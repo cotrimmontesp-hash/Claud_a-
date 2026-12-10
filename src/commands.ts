@@ -147,6 +147,15 @@ export const COMMANDS: QuickCommand[] = [
       "Divida em blocos de no máximo 6 palavras, um bloco por linha, na ordem em que aparecem no vídeo, sem numeração e sem hashtags. " +
       "Pode usar no máximo um emoji por bloco. O primeiro bloco deve ser um gancho que faça a pessoa parar de rolar a tela.",
   },
+  {
+    name: "semana",
+    label: "📅 /semana",
+    hint: "plano de posts para 7 dias",
+    build: (t) =>
+      `Monte um calendário de postagens de TikTok para os próximos 7 dias sobre: ${sobre(t, "edits de futebol e curiosidades")}. ` +
+      "Para cada dia (Dia 1 a Dia 7), escreva numa linha só: o tipo de vídeo (edit, curiosidade, quiz, top 5, comparação…), o título, o gancho de abertura e um horário sugerido para postar. " +
+      "Varie os formatos para o público não enjoar e termine com 1 dica curta para manter a constância.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
