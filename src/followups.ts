@@ -28,4 +28,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Com base na sua última resposta, escreva 1 legenda curta e chamativa para o post do TikTok (até 150 caracteres, com 1 emoji) e, na linha de baixo, de 5 a 8 hashtags em português separadas por espaço. Responda só com a legenda e as hashtags.",
   },
+  {
+    label: "⏱️ Caber em 15s",
+    prompt:
+      "Reescreva sua última resposta para caber em um vídeo de TikTok de 15 segundos narrado: no máximo 35 palavras faladas, com gancho na primeira frase e frases curtas, uma por linha. Se tiver legenda ou hashtags, deixe só no final. Responda só com a nova versão.",
+  },
 ];
