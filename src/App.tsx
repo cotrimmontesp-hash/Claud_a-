@@ -36,6 +36,7 @@ import { pinnedFirst, searchConversations } from "./searchConvs";
 import { extractHashtags } from "./hashtags";
 import { estimateNarrationSeconds, formatDuration, scriptForNarration, textForSpeech } from "./narration";
 import { FOLLOWUPS } from "./followups";
+import { plainText } from "./plainText";
 import {
   ChatMessage,
   Conversation,
@@ -864,7 +865,8 @@ function BotBubble({
             <Pressable
               style={s.tool}
               onPress={async () => {
-                await Clipboard.setStringAsync(text);
+                // 📋 Copia sem os ** e ## do Markdown (fica limpo ao colar no TikTok/CapCut).
+                await Clipboard.setStringAsync(plainText(text));
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1500);
               }}
@@ -876,7 +878,7 @@ function BotBubble({
               accessibilityLabel="Enviar esta resposta"
               onPress={async () => {
                 try {
-                  const r = await shareText(text, "Resposta da Nexa");
+                  const r = await shareText(plainText(text), "Resposta da Nexa");
                   setShared(r === "copiado" ? "✅ Copiado" : "✅ Enviado");
                 } catch {
                   setShared("⚠️ Não deu");

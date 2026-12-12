@@ -1,6 +1,7 @@
 import { Platform, Share } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import type { Conversation } from "./storage";
+import { plainText } from "./plainText";
 
 /** Monta a conversa como texto simples (bom para colar em notas, WhatsApp, roteiro...). */
 export function conversationToText(conv: Conversation, aiName: string, userLabel = "Você"): string {
@@ -8,7 +9,7 @@ export function conversationToText(conv: Conversation, aiName: string, userLabel
   const lines: string[] = [`💬 ${title}`, ""];
   for (const m of conv.messages) {
     const who = m.role === "user" ? userLabel : aiName;
-    let body = (m.content || "").trim();
+    let body = (m.role === "user" ? m.content || "" : plainText(m.content || "")).trim();
     if (m.attachment) body = `[${m.attachment.kind === "video" ? "vídeo" : "foto"} anexado] ${body}`.trim();
     if (m.image) body = `${body}\n[imagem criada]`.trim();
     if (!body) continue;
