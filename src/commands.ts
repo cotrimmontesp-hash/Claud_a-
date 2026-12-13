@@ -156,6 +156,16 @@ export const COMMANDS: QuickCommand[] = [
       "Para cada dia (Dia 1 a Dia 7), escreva numa linha só: o tipo de vídeo (edit, curiosidade, quiz, top 5, comparação…), o título, o gancho de abertura e um horário sugerido para postar. " +
       "Varie os formatos para o público não enjoar e termine com 1 dica curta para manter a constância.",
   },
+  {
+    name: "historia",
+    label: "📖 /historia",
+    hint: "história de superação para narrar",
+    build: (t) =>
+      `Conte a história de: ${sobre(t, "um jogador de futebol que superou muita coisa para chegar ao topo")}, em formato de vídeo de TikTok narrado de até 60 segundos. ` +
+      "Comece com um gancho forte que já mostre o momento mais impressionante (ex.: \"Ele foi rejeitado por 5 clubes… e virou o melhor do mundo\"), " +
+      "depois conte em ordem: o começo difícil, a virada e o auge, com frases curtas, uma por linha, prontas para narrar. " +
+      "Termine com uma frase marcante e uma pergunta para o público comentar. Use só fatos que você tem certeza; se não tiver, avise.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
