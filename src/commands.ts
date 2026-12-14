@@ -166,6 +166,16 @@ export const COMMANDS: QuickCommand[] = [
       "depois conte em ordem: o começo difícil, a virada e o auge, com frases curtas, uma por linha, prontas para narrar. " +
       "Termine com uma frase marcante e uma pergunta para o público comentar. Use só fatos que você tem certeza; se não tiver, avise.",
   },
+  {
+    name: "adivinhe",
+    label: "🕵️ /adivinhe",
+    hint: "adivinhe o jogador pelas pistas",
+    build: (t) =>
+      `Crie um vídeo de TikTok no formato "Adivinhe quem é?" em que a resposta é: ${sobre(t, "um jogador de futebol famoso (escolha você)")}. ` +
+      "Comece com um gancho tipo \"Só quem entende de futebol acerta na primeira pista\", depois dê 5 pistas numeradas, da mais difícil para a mais fácil, uma por linha e curtas para narrar, " +
+      "com a frase \"Já sabe quem é?\" entre as pistas 3 e 4. No final, revele a resposta em uma linha e peça para o público comentar em qual pista acertou. " +
+      "Use só fatos que você tem certeza e não diga o nome antes da revelação.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
