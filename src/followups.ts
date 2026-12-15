@@ -33,4 +33,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Reescreva sua última resposta para caber em um vídeo de TikTok de 15 segundos narrado: no máximo 35 palavras faladas, com gancho na primeira frase e frases curtas, uma por linha. Se tiver legenda ou hashtags, deixe só no final. Responda só com a nova versão.",
   },
+  {
+    label: "😂 Mais engraçado",
+    prompt:
+      "Reescreva sua última resposta com mais humor: uma ou duas piadas leves ou comparações engraçadas, linguagem descontraída de TikTok brasileiro, sem ofender ninguém e sem mudar os fatos. Mantenha o mesmo tema, o mesmo formato e mais ou menos o mesmo tamanho. Responda só com a nova versão.",
+  },
 ];
