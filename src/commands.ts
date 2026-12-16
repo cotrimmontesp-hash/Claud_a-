@@ -176,6 +176,16 @@ export const COMMANDS: QuickCommand[] = [
       "com a frase \"Já sabe quem é?\" entre as pistas 3 e 4. No final, revele a resposta em uma linha e peça para o público comentar em qual pista acertou. " +
       "Use só fatos que você tem certeza e não diga o nome antes da revelação.",
   },
+  {
+    name: "polemica",
+    label: "🗣️ /polemica",
+    hint: "debate que enche os comentários",
+    build: (t) =>
+      `Crie um vídeo de TikTok de até 30 segundos no formato "debate" sobre: ${sobre(t, "uma discussão clássica do futebol (escolha você)")}, feito para o público comentar muito. ` +
+      "Comece com uma pergunta polêmica de gancho (ex.: \"Esse foi o maior erro da história da Copa?\"), depois dê 2 argumentos curtos de um lado e 2 do outro, uma frase por linha, prontas para narrar. " +
+      "Termine pedindo para o público escolher um lado nos comentários (ex.: \"Comenta 1 ou 2\"). Seja respeitoso, sem ofender jogadores, times ou torcidas, e use só fatos que você tem certeza. " +
+      "Na última linha, sugira 1 texto curto para fixar como comentário no vídeo.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
