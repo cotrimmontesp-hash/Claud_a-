@@ -38,4 +38,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Reescreva sua última resposta com mais humor: uma ou duas piadas leves ou comparações engraçadas, linguagem descontraída de TikTok brasileiro, sem ofender ninguém e sem mudar os fatos. Mantenha o mesmo tema, o mesmo formato e mais ou menos o mesmo tamanho. Responda só com a nova versão.",
   },
+  {
+    label: "🎞️ Que imagens usar",
+    prompt:
+      "Para a sua última resposta, monte uma lista de cenas para eu montar o vídeo: para cada frase ou trecho falado (na ordem, um por linha), diga em poucas palavras qual imagem ou clipe mostrar na tela e 2 ou 3 palavras para eu pesquisar esse material (em português e em inglês, para achar em bancos grátis como Pexels e Pixabay ou em lances do jogo). Termine com 1 dica de transição. Responda só com a lista.",
+  },
 ];
