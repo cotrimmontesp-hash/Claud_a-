@@ -56,6 +56,7 @@ import Markdown from "./Markdown";
 import { expandCommand, matchCommands } from "./commands";
 import Settings from "./Settings";
 import { exportConversation, shareText } from "./exportChat";
+import { DeletedConv, UNDO_MS, restoreConversation } from "./undoDelete";
 import { colors } from "./theme";
 
 const icon = require("../assets/icon.png");
@@ -93,6 +94,8 @@ function ChatScreen() {
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameText, setRenameText] = useState("");
   const renamingRef = useRef<string | null>(null);
+  const [deleted, setDeleted] = useState<DeletedConv | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [listening, setListening] = useState(false);
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const [showSettings, setShowSettings] = useState(false);
@@ -397,9 +400,26 @@ function ChatScreen() {
   }
 
   function deleteConv(id: string) {
+    const index = convsRef.current.findIndex((c) => c.id === id);
+    if (index < 0) return;
+    const conv = convsRef.current[index];
     const next = convsRef.current.filter((c) => c.id !== id);
+    const fallbackId = next[0]?.id ?? null;
     persist(next);
-    if (currentId === id) setCurrentId(next[0]?.id ?? null);
+    if (currentId === id) setCurrentId(fallbackId);
+    // ↩️ Guarda a conversa por alguns segundos, para dar para desfazer um toque sem querer.
+    clearTimeout(undoTimer.current);
+    setDeleted({ conv, index, wasOpen: currentId === id, fallbackId });
+    undoTimer.current = setTimeout(() => setDeleted(null), UNDO_MS);
+  }
+
+  function undoDelete() {
+    if (!deleted) return;
+    clearTimeout(undoTimer.current);
+    setDeleted(null);
+    persist(restoreConversation(convsRef.current, deleted));
+    // Reabre a conversa, a não ser que a pessoa já tenha ido para outra.
+    if (deleted.wasOpen && currentId === deleted.fallbackId) setCurrentId(deleted.conv.id);
   }
 
   function togglePin(id: string) {
@@ -482,6 +502,17 @@ function ChatScreen() {
 
   const convHits = pinnedFirst(searchConversations(convs, convQuery));
 
+  const undoBar = deleted && (
+    <View style={s.undoBar}>
+      <Text style={[s.toastText, { flexShrink: 1 }]} numberOfLines={1}>
+        🗑️ Apagada: {deleted.conv.title || "Nova conversa"}
+      </Text>
+      <Pressable hitSlop={10} onPress={undoDelete} accessibilityRole="button" accessibilityLabel="Desfazer e trazer a conversa de volta">
+        <Text style={s.undoText}>↩️ Desfazer</Text>
+      </Pressable>
+    </View>
+  );
+
   const sidebar = (
     <View style={[s.side, wide ? s.sideWide : s.sideFloat]}>
       <Pressable style={s.newBtn} onPress={newChat}>
@@ -557,12 +588,13 @@ function ChatScreen() {
             >
               <Text style={[s.convDel, !c.pinned && { opacity: 0.45 }]}>📌</Text>
             </Pressable>
-            <Pressable hitSlop={10} onPress={() => deleteConv(c.id)}>
+            <Pressable hitSlop={10} onPress={() => deleteConv(c.id)} accessibilityLabel="Apagar conversa">
               <Text style={s.convDel}>✕</Text>
             </Pressable>
           </Pressable>
         ))}
       </ScrollView>
+      {undoBar}
       <Pressable
         style={s.sideSettings}
         onPress={() => {
@@ -686,6 +718,9 @@ function ChatScreen() {
               <Text style={s.toastText}>{notice}</Text>
             </View>
           )}
+
+          {/* No celular, com o menu fechado, o "Desfazer" aparece aqui. */}
+          {!wide && !sideOpen && undoBar}
 
           <View style={s.footer}>
             <View style={s.chipsRow}>
@@ -1153,6 +1188,21 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
   },
   toastText: { color: colors.text, fontSize: 13 },
+  undoBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    marginTop: 8,
+    marginHorizontal: 4,
+    backgroundColor: colors.panel2,
+    borderWidth: 1,
+    borderColor: colors.accent2,
+    borderRadius: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+  },
+  undoText: { color: colors.accent, fontSize: 13, fontWeight: "700" },
   sideSettings: { padding: 12, borderRadius: 10, backgroundColor: colors.panel2, marginTop: 10 },
   sideSettingsText: { color: colors.text, fontSize: 14, fontWeight: "600" },
 
