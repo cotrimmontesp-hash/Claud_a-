@@ -8,6 +8,8 @@ export type ChatMessage = Message & {
   attachment?: { kind: "image" | "video"; uri: string };
   /** imagem criada pela IA */
   image?: string;
+  /** o que o usuário digitou, quando foi um comando rápido (ex.: "/roteiro Neymar") */
+  typed?: string;
 };
 export type Conversation = {
   id: string;
