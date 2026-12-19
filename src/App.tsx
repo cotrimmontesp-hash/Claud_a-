@@ -109,6 +109,7 @@ function ChatScreen() {
   const remindersRef = useRef<Reminder[]>([]);
 
   const scrollRef = useRef<ScrollView>(null);
+  const inputRef = useRef<TextInput>(null);
   const abortRef = useRef<AbortController | null>(null);
   const recRef = useRef<any>(null);
 
@@ -306,6 +307,7 @@ function ChatScreen() {
       base = { ...base, messages: base.messages.slice(0, -1) };
     }
     const userMsg: ChatMessage = { role: "user", content: text };
+    if (typed !== text) userMsg.typed = typed;
     if (att) {
       userMsg.attachment = {
         kind: att.kind,
@@ -390,6 +392,21 @@ function ChatScreen() {
     const r = retryRef.current;
     if (!r || busy || r.convId !== currentId) return;
     send(r.typed, { att: r.att, image: r.image });
+  }
+
+  // ✏️ Devolve um pedido antigo para a caixa, para ajustar e enviar de novo.
+  function reuseMessage(index: number) {
+    const m = messages[index];
+    if (!m || m.role !== "user") return;
+    if (input.trim()) {
+      showNotice("✏️ A caixa já tem um texto. Envie ou apague ele antes de usar outro pedido.");
+      return;
+    }
+    const answer = messages[index + 1];
+    // Se o pedido criou uma imagem, liga o modo 🖼️ Imagem; se teve resposta em texto, desliga.
+    if (answer) setImageMode(!!answer.image || answer.content.startsWith("🖼️ Imagem criada:"));
+    setInput(m.typed || m.content);
+    inputRef.current?.focus();
   }
 
   function newChat() {
@@ -674,7 +691,7 @@ function ChatScreen() {
               <>
                 {messages.map((m, i) =>
                   m.role === "user" ? (
-                    <UserBubble key={i} text={m.content} attachment={m.attachment} big={profile.bigText} />
+                    <UserBubble key={i} text={m.content} attachment={m.attachment} big={profile.bigText} onReuse={listening ? undefined : () => reuseMessage(i)} />
                   ) : (
                     <BotBubble
                       key={i}
@@ -772,6 +789,7 @@ function ChatScreen() {
                 <Text style={{ fontSize: 18 }}>📎</Text>
               </Pressable>
               <TextInput
+                ref={inputRef}
                 value={input}
                 onChangeText={setInput}
                 placeholder={
@@ -834,10 +852,12 @@ function UserBubble({
   text,
   attachment,
   big,
+  onReuse,
 }: {
   text: string;
   attachment?: { kind: "image" | "video"; uri: string };
   big?: boolean;
+  onReuse?: () => void;
 }) {
   return (
     <View style={s.userRow}>
@@ -850,6 +870,17 @@ function UserBubble({
           ))}
         <Text style={[s.userText, big && s.userTextBig]} selectable>{text}</Text>
       </View>
+      {onReuse && !!text && (
+        <Pressable
+          style={[s.tool, { marginTop: 6 }]}
+          hitSlop={6}
+          onPress={onReuse}
+          accessibilityRole="button"
+          accessibilityLabel="Usar este pedido de novo: volta para a caixa de texto"
+        >
+          <Text style={s.toolText}>✏️ Usar de novo</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -1099,7 +1130,7 @@ const s = StyleSheet.create({
   modeText: { color: colors.muted, fontSize: 12 },
 
   chat: { padding: 12, paddingTop: 16, gap: 16, maxWidth: 760, width: "100%", alignSelf: "center" },
-  userRow: { flexDirection: "row", justifyContent: "flex-end" },
+  userRow: { alignItems: "flex-end" },
   userBubble: {
     backgroundColor: colors.user,
     paddingVertical: 10,
