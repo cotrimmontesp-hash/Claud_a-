@@ -57,6 +57,8 @@ import { expandCommand, matchCommands } from "./commands";
 import Settings from "./Settings";
 import { exportConversation, shareText } from "./exportChat";
 import { DeletedConv, UNDO_MS, restoreConversation } from "./undoDelete";
+import { SavedItem, listSaved, toggleSaved } from "./saved";
+import SavedList from "./SavedList";
 import { colors } from "./theme";
 
 const icon = require("../assets/icon.png");
@@ -91,6 +93,7 @@ function ChatScreen() {
   const [error, setError] = useState<string | null>(null);
   const [sideOpen, setSideOpen] = useState(false);
   const [convQuery, setConvQuery] = useState("");
+  const [showSaved, setShowSaved] = useState(false);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameText, setRenameText] = useState("");
   const renamingRef = useRef<string | null>(null);
@@ -110,6 +113,9 @@ function ChatScreen() {
 
   const scrollRef = useRef<ScrollView>(null);
   const inputRef = useRef<TextInput>(null);
+  // Onde está cada resposta na tela (para pular até uma ⭐ guardada).
+  const bubbleRefs = useRef<Record<number, View | null>>({});
+  const bubbleY = useRef<Record<number, number>>({});
   const abortRef = useRef<AbortController | null>(null);
   const recRef = useRef<any>(null);
 
@@ -221,6 +227,26 @@ function ChatScreen() {
         dislikes: [...withoutThis, `${note}\u0001${key}`].slice(-20),
       });
     }
+  }
+
+  // ⭐ Guarda (ou tira dos guardados) uma resposta da Nexa.
+  function toggleSave(convId: string, index: number) {
+    persist(toggleSaved(convsRef.current, convId, index, Date.now()));
+  }
+
+  // Abre a conversa e rola até a resposta guardada.
+  function openSaved(it: SavedItem) {
+    setCurrentId(it.convId);
+    setError(null);
+    setSideOpen(false);
+    setTimeout(() => {
+      if (Platform.OS === "web") {
+        (bubbleRefs.current[it.index] as any)?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+      } else {
+        const y = bubbleY.current[it.index];
+        if (y !== undefined) scrollRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
+      }
+    }, 350);
   }
 
   function showNotice(t: string) {
@@ -377,9 +403,9 @@ function ChatScreen() {
       if (full && convsRef.current.some((c) => c.id === conv.id)) {
         const reply: ChatMessage = { role: "assistant", content: full };
         if (image) reply.image = image;
-        // Usa a versão mais nova (ex.: se foi 📌 fixada enquanto a Nexa respondia).
+        // Usa a versão mais nova (ex.: se foi 📌 fixada ou ganhou 👍/⭐ enquanto a Nexa respondia).
         const latest = convsRef.current.find((c) => c.id === conv.id) ?? conv;
-        const done: Conversation = { ...latest, messages: [...conv.messages, reply] };
+        const done: Conversation = { ...latest, messages: [...latest.messages, reply] };
         list = [done, ...convsRef.current.filter((c) => c.id !== done.id)];
         persist(list);
         if (!wantsImage) learnFrom(text, full);
@@ -519,6 +545,8 @@ function ChatScreen() {
 
   const convHits = pinnedFirst(searchConversations(convs, convQuery));
 
+  const savedItems = listSaved(convs);
+
   const undoBar = deleted && (
     <View style={s.undoBar}>
       <Text style={[s.toastText, { flexShrink: 1 }]} numberOfLines={1}>
@@ -535,7 +563,17 @@ function ChatScreen() {
       <Pressable style={s.newBtn} onPress={newChat}>
         <Text style={s.newBtnText}>＋ Nova conversa</Text>
       </Pressable>
-      {convs.length > 1 && (
+      {(savedItems.length > 0 || showSaved) && (
+        <Pressable style={s.savedBtn} onPress={() => setShowSaved(!showSaved)} accessibilityRole="button">
+          <Text style={s.sideSettingsText}>
+            {showSaved ? "← Voltar às conversas" : `⭐ Respostas guardadas (${savedItems.length})`}
+          </Text>
+        </Pressable>
+      )}
+      {showSaved && (
+        <SavedList items={savedItems} onOpen={openSaved} onRemove={(it) => toggleSave(it.convId, it.index)} />
+      )}
+      {!showSaved && convs.length > 1 && (
         <View style={s.searchBox}>
           <Text style={s.searchIcon}>🔎</Text>
           <TextInput
@@ -553,7 +591,8 @@ function ChatScreen() {
           )}
         </View>
       )}
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 4 }} keyboardShouldPersistTaps="handled">
+      {!showSaved && (
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ gap: 4 }} keyboardShouldPersistTaps="handled">
         {!!convQuery.trim() && !convHits.length && <Text style={s.searchEmpty}>Nada encontrado para “{convQuery.trim()}”.</Text>}
         {convHits.map(({ conv: c, snippet }) => (
           <Pressable
@@ -611,6 +650,7 @@ function ChatScreen() {
           </Pressable>
         ))}
       </ScrollView>
+      )}
       {undoBar}
       <Pressable
         style={s.sideSettings}
@@ -693,9 +733,19 @@ function ChatScreen() {
                   m.role === "user" ? (
                     <UserBubble key={i} text={m.content} attachment={m.attachment} big={profile.bigText} onReuse={listening ? undefined : () => reuseMessage(i)} />
                   ) : (
-                    <BotBubble
+                    <View
                       key={i}
+                      ref={(v) => {
+                        bubbleRefs.current[i] = v;
+                      }}
+                      onLayout={(e) => {
+                        bubbleY.current[i] = e.nativeEvent.layout.y;
+                      }}
+                    >
+                    <BotBubble
                       text={m.content}
+                      saved={!!m.savedAt}
+                      onSave={currentId ? () => toggleSave(currentId, i) : undefined}
                       image={m.image}
                       feedback={m.feedback}
                       big={profile.bigText}
@@ -703,6 +753,7 @@ function ChatScreen() {
                       onFeedback={(fb, reason) => giveFeedback(i, fb, reason)}
                       onFollowup={i === messages.length - 1 && !busy && !m.image && !imageMode && !attachment ? (p) => send(p) : undefined}
                     />
+                    </View>
                   )
                 )}
                 {busy && <BotBubble text={streaming || ""} loading big={profile.bigText} />}
@@ -894,7 +945,11 @@ function BotBubble({
   big,
   speechRate,
   onFollowup,
+  saved,
+  onSave,
 }: {
+  saved?: boolean;
+  onSave?: () => void;
   text: string;
   image?: string;
   loading?: boolean;
@@ -954,6 +1009,16 @@ function BotBubble({
             >
               <Text style={s.toolText}>{shared || "📤 Enviar"}</Text>
             </Pressable>
+            {onSave && (
+              <Pressable
+                style={[s.tool, saved && s.toolOn]}
+                onPress={onSave}
+                accessibilityRole="button"
+                accessibilityLabel={saved ? "Tirar dos guardados" : "Guardar esta resposta"}
+              >
+                <Text style={s.toolText}>{saved ? "⭐ Guardada" : "☆ Guardar"}</Text>
+              </Pressable>
+            )}
             {tags.length > 0 && (
               <Pressable
                 style={s.tool}
@@ -1234,6 +1299,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 12,
   },
   undoText: { color: colors.accent, fontSize: 13, fontWeight: "700" },
+  savedBtn: { padding: 10, borderRadius: 10, backgroundColor: colors.panel2, marginBottom: 10 },
   sideSettings: { padding: 12, borderRadius: 10, backgroundColor: colors.panel2, marginTop: 10 },
   sideSettingsText: { color: colors.text, fontSize: 14, fontWeight: "600" },
 
