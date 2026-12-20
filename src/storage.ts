@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { Message, Mode } from "./api";
+import { hasSaved } from "./saved";
 
 export type Feedback = "up" | "down";
 export type ChatMessage = Message & {
@@ -10,6 +11,8 @@ export type ChatMessage = Message & {
   image?: string;
   /** o que o usuário digitou, quando foi um comando rápido (ex.: "/roteiro Neymar") */
   typed?: string;
+  /** ⭐ quando a resposta foi guardada (sem valor = não guardada) */
+  savedAt?: number;
 };
 export type Conversation = {
   id: string;
@@ -76,9 +79,10 @@ export function dislikeLabel(d: string): string {
 }
 
 function slimConversations(convs: Conversation[], keepMedia: boolean): Conversation[] {
-  // Guarda até 60 conversas, mas nunca descarta as fixadas.
-  const pinned = convs.filter((c) => c.pinned);
-  const others = convs.filter((c) => !c.pinned).slice(0, Math.max(0, 60 - pinned.length));
+  // Guarda até 60 conversas, mas nunca descarta as fixadas nem as que têm resposta ⭐ guardada.
+  const protegida = (c: Conversation) => !!c.pinned || hasSaved(c);
+  const pinned = convs.filter(protegida);
+  const others = convs.filter((c) => !protegida(c)).slice(0, Math.max(0, 60 - pinned.length));
   const keep = new Set([...pinned, ...others].map((c) => c.id));
   return convs.filter((c) => keep.has(c.id)).map((c) => ({
     ...c,
