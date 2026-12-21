@@ -43,4 +43,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Para a sua última resposta, monte uma lista de cenas para eu montar o vídeo: para cada frase ou trecho falado (na ordem, um por linha), diga em poucas palavras qual imagem ou clipe mostrar na tela e 2 ou 3 palavras para eu pesquisar esse material (em português e em inglês, para achar em bancos grátis como Pexels e Pixabay ou em lances do jogo). Termine com 1 dica de transição. Responda só com a lista.",
   },
+  {
+    label: "➡️ Parte 2",
+    prompt:
+      "Crie a continuação da sua última resposta como a próxima parte de uma série de vídeos do TikTok (se ela já for uma Parte, faça a seguinte). Comece relembrando a parte anterior em 1 frase curta (ex.: \"Na parte 1 você viu que…\"), traga informações novas sem repetir o que já foi dito, no mesmo formato e mais ou menos o mesmo tamanho, frases curtas, uma por linha, prontas para narrar. Termine com um gancho que deixe o público querendo a próxima parte (ex.: \"Segue para não perder a parte 3\"). Use só fatos que você tem certeza. Responda só com a nova parte.",
+  },
 ];
