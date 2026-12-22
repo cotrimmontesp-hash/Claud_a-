@@ -186,6 +186,16 @@ export const COMMANDS: QuickCommand[] = [
       "Termine pedindo para o público escolher um lado nos comentários (ex.: \"Comenta 1 ou 2\"). Seja respeitoso, sem ofender jogadores, times ou torcidas, e use só fatos que você tem certeza. " +
       "Na última linha, sugira 1 texto curto para fixar como comentário no vídeo.",
   },
+  {
+    name: "recordes",
+    label: "📊 /recordes",
+    hint: "recordes que ninguém vai quebrar",
+    build: (t) =>
+      `Crie um vídeo de TikTok de até 45 segundos no formato "Recordes que ninguém vai quebrar" sobre: ${sobre(t, "futebol")}. ` +
+      "Comece com um gancho forte (ex.: \"O número 1 dessa lista parece mentira\"), depois apresente 5 recordes do 5º ao 1º, do menos ao mais impressionante, " +
+      "cada um com o número em destaque e 1 ou 2 frases curtas para narrar, uma por linha, explicando por que é tão difícil de bater. " +
+      "Termine perguntando qual recorde o público acha que nunca vai ser quebrado. Use só recordes e números que você tem certeza; se não tiver certeza de um número, não use.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
