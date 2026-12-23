@@ -48,4 +48,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Crie a continuação da sua última resposta como a próxima parte de uma série de vídeos do TikTok (se ela já for uma Parte, faça a seguinte). Comece relembrando a parte anterior em 1 frase curta (ex.: \"Na parte 1 você viu que…\"), traga informações novas sem repetir o que já foi dito, no mesmo formato e mais ou menos o mesmo tamanho, frases curtas, uma por linha, prontas para narrar. Termine com um gancho que deixe o público querendo a próxima parte (ex.: \"Segue para não perder a parte 3\"). Use só fatos que você tem certeza. Responda só com a nova parte.",
   },
+  {
+    label: "🇺🇸 Em inglês",
+    prompt:
+      "Adapte sua última resposta para o inglês, para eu postar para o público gringo do TikTok: não traduza palavra por palavra, use inglês natural e simples de narrar, mantenha o mesmo formato, o mesmo tamanho e uma frase por linha. Se tiver hashtags, troque por hashtags populares em inglês. No final, numa linha separada começando com \"🇧🇷 Pronúncia difícil:\", liste até 3 palavras do texto que costumam ser difíceis de pronunciar, com a pronúncia aproximada em português (ex.: \"through = thru\"). Responda só com a versão em inglês e essa linha.",
+  },
 ];
