@@ -6,7 +6,6 @@ A tarefa diária lê este arquivo antes de começar, para não repetir ideias.
 ## Ideias para próximas melhorias
 - Modo escuro/claro
 - Editor: mais presets e transições, prévia antes de gerar
-- Melhor tratamento de erros e mensagens quando o plano grátis estoura (o botão 🔁 já ajuda)
 
 ## Feitas
 - 2026-11-16: memória, 👍/👎, personalidade, modo vídeo, análise de foto/vídeo, imagens, pesquisa grátis, lembretes, editor de vídeo, Montar edit/curiosidade, capa e pacote de postagem.
@@ -44,3 +43,4 @@ A tarefa diária lê este arquivo antes de começar, para não repetir ideias.
 - 2026-12-21: novo ajuste rápido ➡️ "Parte 2" embaixo da última resposta — um toque cria a continuação do roteiro/curiosidade como a próxima parte de uma série (relembra a parte anterior em 1 frase, traz fatos novos sem repetir e termina chamando para a parte seguinte); tocar de novo faz a Parte 3, 4…
 - 2026-12-22: novo comando rápido /recordes — monta um vídeo "Recordes que ninguém vai quebrar" de até 45s: gancho, 5 recordes do 5º ao 1º com o número em destaque e frases curtas prontas para narrar, terminando com uma pergunta para o público comentar; digite "/recordes" (futebol) ou com um tema, tipo "/recordes Copa do Mundo" ou "/recordes animais".
 - 2026-12-23: novo ajuste rápido 🇺🇸 "Em inglês" embaixo da última resposta — um toque adapta o roteiro, curiosidade ou legenda para inglês natural (não tradução palavra por palavra), no mesmo formato, com hashtags em inglês e uma linha "🇧🇷 Pronúncia difícil" ensinando a falar até 3 palavras complicadas; ótimo para repostar o mesmo vídeo para o público gringo.
+- 2026-12-24: mensagens de erro claras — quando a Nexa não consegue responder, em vez do código técnico aparece o motivo em português com uma dica do que fazer: 📶 sem internet (confira o Wi-Fi/dados), ⏳ limite grátis estourado (espere ~1 minuto), 🐢 demorou ou falhou, ou 🔧 servidor fora do ar; o botão 🔁 Tentar de novo continua logo abaixo.

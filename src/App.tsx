@@ -60,6 +60,7 @@ import { DeletedConv, UNDO_MS, restoreConversation } from "./undoDelete";
 import { SavedItem, listSaved, toggleSaved } from "./saved";
 import SavedList from "./SavedList";
 import { colors } from "./theme";
+import { friendlyError } from "./friendlyError";
 
 const icon = require("../assets/icon.png");
 
@@ -761,7 +762,8 @@ function ChatScreen() {
                   <View style={s.botRow}>
                     <Image source={icon} style={s.avatar} />
                     <View style={{ flex: 1 }}>
-                      <Text style={s.errText}>Ops, não consegui responder agora ({error}).</Text>
+                      <Text style={s.errText}>{friendlyError(error).title}</Text>
+                      <Text style={s.errTip}>{friendlyError(error).tip}</Text>
                       {retryRef.current?.convId === currentId && (
                         <Pressable style={[s.tool, { alignSelf: "flex-start", marginTop: 6 }]} onPress={retryLast}>
                           <Text style={s.toolText}>🔁 Tentar de novo</Text>
@@ -1209,6 +1211,7 @@ const s = StyleSheet.create({
   botRow: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   avatar: { width: 30, height: 30, borderRadius: 9 },
   errText: { color: colors.error, flex: 1, paddingTop: 5, fontSize: 15 },
+  errTip: { color: colors.muted, fontSize: 13, marginTop: 3 },
   tools: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 8 },
   tool: { backgroundColor: colors.panel, borderRadius: 8, paddingVertical: 4, paddingHorizontal: 8 },
   toolText: { color: colors.muted, fontSize: 12 },
