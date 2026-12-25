@@ -196,6 +196,16 @@ export const COMMANDS: QuickCommand[] = [
       "cada um com o número em destaque e 1 ou 2 frases curtas para narrar, uma por linha, explicando por que é tão difícil de bater. " +
       "Termine perguntando qual recorde o público acha que nunca vai ser quebrado. Use só recordes e números que você tem certeza; se não tiver certeza de um número, não use.",
   },
+  {
+    name: "evolucao",
+    label: "📈 /evolucao",
+    hint: "linha do tempo ano a ano",
+    build: (t) =>
+      `Crie um vídeo de TikTok de até 45 segundos no formato "Evolução" (linha do tempo) de: ${sobre(t, "um jogador de futebol famoso (escolha você)")}. ` +
+      "Comece com um gancho forte (ex.: \"Olha o que esse menino de 17 anos virou\"), depois mostre de 5 a 7 momentos em ordem, do mais antigo ao mais recente, " +
+      "cada um numa linha começando com o ano ou a idade em destaque (ex.: \"2009 (17 anos):\") e 1 frase curta para narrar, mais, entre parênteses, a imagem ou clipe para mostrar nesse momento. " +
+      "Termine com o momento atual e uma pergunta para o público comentar qual fase foi a melhor. Use só datas e fatos que você tem certeza; se não tiver certeza de um ano, não use.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
