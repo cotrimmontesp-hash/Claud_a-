@@ -53,4 +53,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Adapte sua última resposta para o inglês, para eu postar para o público gringo do TikTok: não traduza palavra por palavra, use inglês natural e simples de narrar, mantenha o mesmo formato, o mesmo tamanho e uma frase por linha. Se tiver hashtags, troque por hashtags populares em inglês. No final, numa linha separada começando com \"🇧🇷 Pronúncia difícil:\", liste até 3 palavras do texto que costumam ser difíceis de pronunciar, com a pronúncia aproximada em português (ex.: \"through = thru\"). Responda só com a versão em inglês e essa linha.",
   },
+  {
+    label: "🖼️ Texto da capa",
+    prompt:
+      "Com base na sua última resposta, crie 3 opções de texto para a capa (thumbnail) do vídeo do TikTok: cada uma com no máximo 5 palavras, bem chamativa e que dê curiosidade sem entregar a resposta, uma por linha, numeradas. Em cada opção, diga entre parênteses qual palavra destacar em outra cor e 1 emoji que combina. No final, diga em 1 linha qual das 3 você usaria e por quê. Responda só com isso.",
+  },
 ];
