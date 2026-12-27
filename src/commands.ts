@@ -206,6 +206,17 @@ export const COMMANDS: QuickCommand[] = [
       "cada um numa linha começando com o ano ou a idade em destaque (ex.: \"2009 (17 anos):\") e 1 frase curta para narrar, mais, entre parênteses, a imagem ou clipe para mostrar nesse momento. " +
       "Termine com o momento atual e uma pergunta para o público comentar qual fase foi a melhor. Use só datas e fatos que você tem certeza; se não tiver certeza de um ano, não use.",
   },
+  {
+    name: "escalacao",
+    label: "🧩 /escalacao",
+    hint: "time ideal na formação 4-3-3",
+    build: (t) =>
+      `Monte um vídeo de TikTok de até 45 segundos no formato "Escalação ideal" (time dos sonhos) de: ${sobre(t, "todos os tempos do futebol brasileiro")}. ` +
+      "Comece com um gancho forte (ex.: \"Duvido você discordar desse time\"), depois apresente os 11 titulares na formação 4-3-3, na ordem goleiro, defesa, meio e ataque, " +
+      "um por linha, com a posição, o nome do jogador e 1 frase curta e empolgante para narrar dizendo por que ele está no time. " +
+      "Depois diga o técnico em 1 linha. Termine pedindo para o público comentar quem tiraria do time e quem colocaria no lugar. " +
+      "Use só jogadores reais que você tem certeza que combinam com o tema; não invente.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
