@@ -58,4 +58,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Com base na sua última resposta, crie 3 opções de texto para a capa (thumbnail) do vídeo do TikTok: cada uma com no máximo 5 palavras, bem chamativa e que dê curiosidade sem entregar a resposta, uma por linha, numeradas. Em cada opção, diga entre parênteses qual palavra destacar em outra cor e 1 emoji que combina. No final, diga em 1 linha qual das 3 você usaria e por quê. Responda só com isso.",
   },
+  {
+    label: "🧐 Conferir fatos",
+    prompt:
+      "Revise os fatos da sua última resposta antes de eu postar o vídeo: liste cada fato, número, data ou nome citado, um por linha, marcando ✅ se você tem certeza, ⚠️ se tem dúvida (diga por quê) ou ❌ se está errado (com a informação certa). Depois, se algo estiver ⚠️ ou ❌, escreva a versão corrigida da resposta, no mesmo formato, trocando ou tirando o que não for confiável. Se estiver tudo ✅, diga em 1 linha que pode postar. Não invente fontes. Responda só com isso.",
+  },
 ];
