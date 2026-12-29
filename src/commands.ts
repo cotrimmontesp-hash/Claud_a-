@@ -217,6 +217,16 @@ export const COMMANDS: QuickCommand[] = [
       "Depois diga o técnico em 1 linha. Termine pedindo para o público comentar quem tiraria do time e quem colocaria no lugar. " +
       "Use só jogadores reais que você tem certeza que combinam com o tema; não invente.",
   },
+  {
+    name: "fatos",
+    label: "🧠 /fatos",
+    hint: "3 fatos que você não sabia",
+    build: (t) =>
+      `Crie um vídeo de TikTok de até 40 segundos no formato "3 fatos que você não sabia sobre": ${sobre(t, "um jogador de futebol famoso (escolha você)")}. ` +
+      "Comece com um gancho forte (ex.: \"O fato número 3 vai te deixar de boca aberta\"), depois apresente 3 fatos reais e pouco conhecidos, do menos ao mais surpreendente, " +
+      "cada um começando com \"Fato 1:\", \"Fato 2:\" e \"Fato 3:\" e com 1 ou 2 frases curtas para narrar, uma por linha. " +
+      "Termine perguntando ao público qual dos 3 ele já sabia e pedindo para seguir para mais fatos. Use só fatos que você tem certeza que são verdadeiros; se não tiver certeza, não use.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
