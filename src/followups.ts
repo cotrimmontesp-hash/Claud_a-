@@ -63,4 +63,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Revise os fatos da sua última resposta antes de eu postar o vídeo: liste cada fato, número, data ou nome citado, um por linha, marcando ✅ se você tem certeza, ⚠️ se tem dúvida (diga por quê) ou ❌ se está errado (com a informação certa). Depois, se algo estiver ⚠️ ou ❌, escreva a versão corrigida da resposta, no mesmo formato, trocando ou tirando o que não for confiável. Se estiver tudo ✅, diga em 1 linha que pode postar. Não invente fontes. Responda só com isso.",
   },
+  {
+    label: "💬 Comentário fixado",
+    prompt:
+      "Com base na sua última resposta, crie 3 opções de comentário para eu fixar no meu próprio vídeo do TikTok e puxar conversa: cada uma com no máximo 100 caracteres, 1 emoji e terminando com uma pergunta fácil de responder (ex.: \"Quem você colocaria no lugar? 👇\"), uma por linha, numeradas. Depois, escreva 2 respostas curtas e simpáticas que eu posso usar para responder os comentários de quem discordar. Não use hashtags. Responda só com isso.",
+  },
 ];
