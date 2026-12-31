@@ -68,4 +68,9 @@ export const FOLLOWUPS: { label: string; prompt: string }[] = [
     prompt:
       "Com base na sua última resposta, crie 3 opções de comentário para eu fixar no meu próprio vídeo do TikTok e puxar conversa: cada uma com no máximo 100 caracteres, 1 emoji e terminando com uma pergunta fácil de responder (ex.: \"Quem você colocaria no lugar? 👇\"), uma por linha, numeradas. Depois, escreva 2 respostas curtas e simpáticas que eu posso usar para responder os comentários de quem discordar. Não use hashtags. Responda só com isso.",
   },
+  {
+    label: "🎯 Nota do vídeo",
+    prompt:
+      "Avalie sua última resposta como se fosse um vídeo de TikTok antes de postar: dê uma nota de 0 a 10 para cada item, um por linha, com 1 frase explicando: Gancho (prende nos 2 primeiros segundos?), Ritmo (frases curtas, sem enrolação?), Curiosidade (dá vontade de ver até o fim?) e Final (pede para comentar, seguir ou ver a parte 2?). Depois dê a nota geral, diga em até 3 linhas o que mais precisa melhorar e, se a nota geral for menor que 9, escreva a versão melhorada no mesmo formato e mais ou menos o mesmo tamanho. Seja sincero, sem elogiar à toa. Responda só com isso.",
+  },
 ];
