@@ -227,6 +227,16 @@ export const COMMANDS: QuickCommand[] = [
       "cada um começando com \"Fato 1:\", \"Fato 2:\" e \"Fato 3:\" e com 1 ou 2 frases curtas para narrar, uma por linha. " +
       "Termine perguntando ao público qual dos 3 ele já sabia e pedindo para seguir para mais fatos. Use só fatos que você tem certeza que são verdadeiros; se não tiver certeza, não use.",
   },
+  {
+    name: "porque",
+    label: "❔ /porque",
+    hint: "explica um \"por quê?\" em 30s",
+    build: (t) =>
+      `Crie um vídeo de TikTok de até 30 segundos que explique por que: ${sobre(t, "acontece algo curioso no futebol que muita gente não sabe (escolha você o tema)")}. ` +
+      "Comece repetindo a pergunta como gancho (ex.: \"Você sabe por que...?\"), " +
+      "depois explique a resposta de um jeito bem simples, em 4 a 6 frases curtas, uma por linha, prontas para narrar, com uma comparação do dia a dia para facilitar. " +
+      "Termine com um fato extra surpreendente e uma pergunta para o público comentar. Use só explicações que você tem certeza que são verdadeiras; se houver dúvida ou mais de uma teoria, diga isso.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
