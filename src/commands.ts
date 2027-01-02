@@ -237,6 +237,17 @@ export const COMMANDS: QuickCommand[] = [
       "depois explique a resposta de um jeito bem simples, em 4 a 6 frases curtas, uma por linha, prontas para narrar, com uma comparação do dia a dia para facilitar. " +
       "Termine com um fato extra surpreendente e uma pergunta para o público comentar. Use só explicações que você tem certeza que são verdadeiras; se houver dúvida ou mais de uma teoria, diga isso.",
   },
+  {
+    name: "desafio",
+    label: "⏳ /desafio",
+    hint: "desafio de 10 segundos",
+    build: (t) =>
+      `Crie um vídeo de TikTok de até 30 segundos no formato "Desafio dos 10 segundos" sobre: ${sobre(t, "futebol (escolha você um desafio divertido)")}. ` +
+      "Comece com o desafio como gancho (ex.: \"Fale 5 jogadores que usaram a camisa 10 do Brasil em 10 segundos\"), " +
+      "depois escreva a contagem para narrar com o cronômetro na tela (\"Valendo! 10, 9, 8...\" numa linha só), " +
+      "em seguida revele as respostas, uma por linha, numeradas, cada uma com 1 frase curta para narrar, e no final mais 2 ou 3 respostas que também valiam. " +
+      "Termine perguntando ao público quantas ele acertou e desafiando a marcar um amigo. Use só respostas que você tem certeza que estão certas.",
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
